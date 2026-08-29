@@ -1,6 +1,6 @@
-# LingoLens — Frontend Home Experience
+# VoxScan — Frontend Home Experience
 
-This version is a frontend-only HTML/CSS/JavaScript shell for the LingoLens hackathon project.
+This version is a frontend-only HTML/CSS/JavaScript shell for the VoxScan hackathon project.
 
 ## Included
 - Home page as the default route
