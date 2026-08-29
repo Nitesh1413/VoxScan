@@ -1,4 +1,4 @@
-# LingoLens V3.4 — Visual System Refresh
+# VoxScan V3.4 — Visual System Refresh
 
 This release keeps the V3.2 interaction and API behavior intact while rebuilding the visual system around semantic color roles and a more structured stylesheet.
 
