@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LingoLens — V2 handwriting transformation workspace">
+  <title>LingoLens — Secure Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loginView" class="login-view" aria-hidden="false">
+    <div class="login-atmosphere login-atmosphere-a"></div>
+    <div class="login-atmosphere login-atmosphere-b"></div>
+    <div class="login-grid"></div>
+    <main class="login-card" aria-labelledby="loginTitle">
+      <div class="login-brand-row">
+        <div class="login-brand-mark">L</div>
+        <div>
+          <strong>LingoLens</strong>
+          <span>Smart note workspace</span>
+        </div>
+        <div class="login-secure-pill"><span></span> Local demo</div>
+      </div>
+
+      <div class="login-hero">
+        <div class="login-kicker"><span class="pulse-dot"></span> Welcome back</div>
+        <h1 id="loginTitle">Your notes.<br><span>Your flow.</span></h1>
+        <p>Sign in to open your LingoLens workspace and continue where you left off.</p>
+      </div>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <label class="login-field">
+          <span>Name</span>
+          <div class="login-input-wrap"><span class="login-field-icon">◎</span><input id="loginUsername" type="text" autocomplete="name" placeholder="Enter your name" required maxlength="40"></div>
+          <small class="login-error" id="loginUsernameError"></small>
+        </label>
+        <label class="login-field">
+          <span>Workspace ID</span>
+          <div class="login-input-wrap"><span class="login-field-icon">#</span><input id="loginId" type="text" autocomplete="username" placeholder="e.g. LL-2048" required maxlength="30"></div>
+          <small class="login-error" id="loginIdError"></small>
+        </label>
+        <label class="login-field">
+          <span>Password</span>
+          <div class="login-input-wrap"><span class="login-field-icon">⌁</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required maxlength="80"><button id="loginPasswordToggle" class="login-eye" type="button" aria-label="Show password">◉</button></div>
+          <small class="login-error" id="loginPasswordError"></small>
+        </label>
+
+        <div class="login-options">
+          <label class="remember-box"><input id="loginRemember" type="checkbox"><span class="checkmark"></span><span>Remember on this browser</span></label>
+          <span class="login-demo-note">Frontend-only demo</span>
+        </div>
+
+        <button id="loginSubmit" class="login-submit" type="submit">
+          <span class="login-submit-copy"><span id="loginSubmitText">Sign in to workspace</span><span class="button-arrow">↗</span></span>
+          <span id="loginSpinner" class="login-spinner" aria-hidden="true"></span>
+        </button>
+        <div id="loginStatus" class="login-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="login-footer">
+        <span>Protected by a simulated local session</span>
+        <span>V3.5 · Access</span>
+      </div>
+    </main>
+  </div>
+
+  <div id="workspaceView" class="workspace-view" aria-hidden="true">
+  <div class="app-shell">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="app-card">
+      <aside id="sideNav" class="side-nav" aria-hidden="true">
+        <div class="side-nav-head">
+          <div class="nav-brand-mark">L</div>
+          <div><strong>LingoLens</strong><span>Workspace</span></div>
+        </div>
+        <nav class="nav-list" aria-label="Primary navigation">
+          <button class="nav-item active" data-route="home" type="button"><span class="nav-icon">⌂</span><span>Home</span></button>
+          <button class="nav-item" data-route="image-to-text" type="button"><span class="nav-icon">▧</span><span>Image to Text</span></button>
+          <button class="nav-item" data-route="image-to-audio" type="button"><span class="nav-icon">◖</span><span>Image to Audio</span></button>
+          <button class="nav-item" data-route="text-to-voice" type="button"><span class="nav-icon">T↗</span><span>Text to Voice</span></button>
+          <button class="nav-item" data-route="settings" type="button"><span class="nav-icon">⚙</span><span>Settings</span></button>
+          <button id="logoutNav" class="nav-item nav-danger" type="button"><span class="nav-icon">↪</span><span>Log out</span></button>
+        </nav>
+        <div class="side-nav-footer"><span class="status-dot success"></span><span>Frontend ready</span></div>
+      </aside>
+
+      <div id="navBackdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuBtn" class="menu-btn" type="button" aria-controls="sideNav" aria-expanded="false" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+          <div class="mini-brand"><div class="mini-logo">L</div><div><strong>LingoLens</strong><span>Smart note workspace</span></div></div>
+        </div>
+        <div class="topbar-context"><span class="context-pill">V3.2 WORKSPACE</span><span class="context-dot"></span><span>Focused tools</span></div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-icon">☼</span><span class="theme-label">Day</span></button>
+        <button id="profileBtn" class="profile-chip" type="button" aria-label="Open profile"><div class="profile-avatar">N</div><div class="profile-meta"><strong>Nitesh Kumar</strong><span>ID: LL-2048</span></div><span class="profile-chevron">⌄</span></button>
+      </header>
+
+      <main id="pageRoot" class="page-root">
+        <section id="homePage" class="page active-page" data-page="home">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="hero-kicker"><span class="pulse-dot"></span> Your creative workspace</div>
+              <h1>Turn handwritten ideas<br><span>into something useful.</span></h1>
+              <p>Choose what you want to create. LingoLens keeps your workflow simple, focused and ready for the next step.</p>
+              <div class="hero-meta">
+                <span>Fast workflow</span>
+                <span>Clean workspace</span>
+                <span>Built for notes</span>
+              </div>
+            </div>
+
+            <div class="hero-orbit" aria-hidden="true">
+              <div class="orbit-card orbit-card-main">
+                <div class="orbit-card-top"><span class="tiny-square"></span><span>LINGOLENS</span></div>
+                <div class="orbit-lines"><span></span><span></span><span></span></div>
+                <div class="orbit-tag">NOTE</div>
+              </div>
+              <div class="orbit-card orbit-card-small one">TEXT</div>
+              <div class="orbit-card orbit-card-small two">AUDIO</div>
+              <div class="orbit-ring"></div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <span class="section-label">TOOLS</span>
+              <h2>What do you want to create?</h2>
+            </div>
+            <span class="section-hint">Pick a workflow to continue</span>
+          </div>
+
+          <div class="tool-grid">
+            <button class="tool-card card-blue" data-route="image-to-text" type="button">
+              <div class="tool-card-top"><span class="tool-number">01</span><span class="tool-arrow">↗</span></div>
+              <div class="tool-icon">▧</div>
+              <div class="tool-copy"><h3>Image to Text</h3><p>Read a handwritten image and turn it into editable text.</p></div>
+              <div class="tool-foot"><span>OCR workflow</span><span>Start →</span></div>
+            </button>
+
+            <button class="tool-card card-violet" data-route="image-to-audio" type="button">
+              <div class="tool-card-top"><span class="tool-number">02</span><span class="tool-arrow">↗</span></div>
+              <div class="tool-icon">◖</div>
+              <div class="tool-copy"><h3>Image to Audio</h3><p>Transform notes into a listenable experience with one flow.</p></div>
+              <div class="tool-foot"><span>Audio workflow</span><span>Start →</span></div>
+            </button>
+
+            <button class="tool-card card-amber" data-route="text-to-voice" type="button">
+              <div class="tool-card-top"><span class="tool-number">03</span><span class="tool-arrow">↗</span></div>
+              <div class="tool-icon">T↗</div>
+              <div class="tool-copy"><h3>Text to Voice</h3><p>Paste or write text, tune your voice, and turn it into natural audio.</p></div>
+              <div class="tool-foot"><span>Voice workflow</span><span>Start →</span></div>
+            </button>
+          </div>
+        </section>
+
+        <section class="page" data-page="image-to-text">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="pulse-dot"></span> WORKFLOW 01 · OCR</div><h1>Image <span>to Text.</span></h1><p>Drop in one or multiple images, send them to your OCR backend, then review the extracted text in a focused reading canvas.</p></div>
+            <div class="heading-stat"><strong id="ocrFileCount">0</strong><span>images ready</span></div>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="panel upload-panel">
+              <div class="panel-top"><div><span class="panel-index">01</span><h2>Source images</h2><p>Only image files are accepted. Multiple files supported.</p></div><div class="live-pill"><span></span> API ready</div></div>
+              <input id="ocrInput" class="sr-only" type="file" accept="image/*" multiple>
+              <label for="ocrInput" class="dropzone" id="ocrDropzone">
+                <div class="drop-icon">＋</div><div class="drop-title">Choose images</div><div class="drop-sub">Browse your device or drag & drop here</div><div class="drop-format"><span>JPG</span><span>PNG</span><span>WEBP</span><span>HEIC*</span></div>
+              </label>
+              <div id="ocrFileList" class="file-list empty-state"><div class="empty-mini-icon">▧</div><p>No images selected yet</p><span>Your selected pages will appear here.</span></div>
+              <div class="panel-footer"><button id="ocrClearBtn" class="ghost-action" type="button" disabled>Clear all</button><button id="ocrExtractBtn" class="primary-action wide" type="button" disabled><span>Extract text</span><span class="button-arrow">↗</span></button></div>
+            </section>
+
+            <section class="panel result-panel">
+              <div class="panel-top"><div><span class="panel-index">02</span><h2>Extracted text</h2><p>Review the backend response in a comfortable reading view.</p></div><div id="ocrState" class="state-pill idle">Waiting</div></div>
+              <div id="ocrProgress" class="process-box hidden"><div class="process-orbit"><span></span><span></span><span></span></div><div><strong>Reading your images</strong><p id="ocrProgressText">Uploading securely to your OCR endpoint…</p></div></div>
+              <div class="reading-toolbar"><span id="ocrWordCount">0 words</span><div class="toolbar-spacer"></div><button id="ocrCopyBtn" class="icon-btn" type="button" title="Copy text" disabled>⧉</button><button id="ocrZoomOut" class="icon-btn" type="button" title="Zoom out">−</button><span id="ocrZoomValue">100%</span><button id="ocrZoomIn" class="icon-btn" type="button" title="Zoom in">＋</button></div>
+              <div id="ocrOutputWrap" class="ocr-output-wrap"><div id="ocrOutputPlaceholder" class="result-placeholder"><div class="result-orb">✦</div><strong>Your text will appear here</strong><p>Extract text to open the reading canvas. The view supports long content and zoom controls.</p></div><article id="ocrOutput" class="ocr-output" aria-live="polite"></article></div>
+              <div class="result-foot"><span>⌘ Backend response area</span><span id="ocrMeta">No request yet</span></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="image-to-audio">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="pulse-dot violet"></span> WORKFLOW 02 · AUDIO</div><h1>Image <span>to Audio.</span></h1><p>Send your image(s) to the speech pipeline and turn handwritten notes into a controllable listening experience.</p></div>
+            <div class="heading-stat audio-stat"><strong id="audioFileCount">0</strong><span>images ready</span></div>
+          </div>
+
+          <div class="audio-workspace">
+            <section class="panel audio-source-panel">
+              <div class="panel-top"><div><span class="panel-index">01</span><h2>Source images</h2><p>The same image input works with the audio endpoint.</p></div><div class="live-pill violet-pill"><span></span> Speech pipeline</div></div>
+              <input id="audioInput" class="sr-only" type="file" accept="image/*" multiple>
+              <label for="audioInput" class="dropzone audio-dropzone"><div class="drop-icon">◖</div><div class="drop-title">Choose images</div><div class="drop-sub">Upload one or several note pages</div><div class="drop-format"><span>IMAGE INPUT</span><span>MULTI-FILE</span></div></label>
+              <div id="audioFileList" class="file-list empty-state"><div class="empty-mini-icon">◖</div><p>No images selected yet</p><span>Upload pages to prepare the audio request.</span></div>
+              <div class="panel-footer"><button id="audioClearBtn" class="ghost-action" type="button" disabled>Clear all</button><button id="audioGenerateBtn" class="primary-action wide audio-primary" type="button" disabled><span>Generate audio</span><span class="button-arrow">↗</span></button></div>
+            </section>
+
+            <section class="panel player-panel">
+              <div class="panel-top"><div><span class="panel-index">02</span><h2>Listen</h2><p>Play, pause, resume and tune playback speed.</p></div><div id="audioState" class="state-pill idle">Waiting</div></div>
+              <div id="audioGenerating" class="process-box audio-process hidden"><div class="process-orbit violet-orbit"><span></span><span></span><span></span></div><div><strong>Building your audio</strong><p>Sending pages to the audio API…</p></div></div>
+              <div class="player-art"><div class="wave-ring"></div><div class="player-core">◖</div><div class="wave wave-a"></div><div class="wave wave-b"></div><div class="wave wave-c"></div></div>
+              <div class="track-copy"><span class="track-kicker">LINGOLENS AUDIO</span><h3 id="audioTitle">Nothing loaded yet</h3><p id="audioSubtitle">Generate audio from your selected images.</p></div>
+              <audio id="audioElement" preload="metadata"></audio>
+              <div class="player-controls"><button id="audioBack" class="round-control" type="button" title="Back 10 seconds">↶</button><button id="audioMain" class="play-control" type="button" aria-label="Play audio" disabled>▶</button><button id="audioForward" class="round-control" type="button" title="Forward 10 seconds">↷</button></div>
+              <div class="timeline"><span id="audioCurrent">0:00</span><input id="audioSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Audio progress"><span id="audioDuration">0:00</span></div>
+              <div class="speed-row"><span>Playback speed</span><div id="speedOptions" class="speed-options"><button type="button" data-speed="0.75">0.75×</button><button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1.25×</button><button type="button" data-speed="1.5">1.5×</button><button type="button" data-speed="2">2×</button></div></div>
+              <div class="result-foot"><span>⌘ Audio player</span><span id="audioMeta">No request yet</span></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="text-to-voice">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="pulse-dot amber"></span> WORKFLOW 03 · TEXT TO VOICE</div><h1>Text <span>to Voice.</span></h1><p>Paste your content, edit it directly in the workspace, choose a voice profile, then send it to the speech backend only when you press Make audio.</p></div>
+            <div class="heading-stat voice-stat"><strong id="voiceWordCount">0</strong><span>words ready</span></div>
+          </div>
+
+          <div class="voice-workspace">
+            <section class="panel text-editor-panel">
+              <div class="panel-top"><div><span class="panel-index">01</span><h2>Your script</h2><p>Paste text or write directly. Everything here stays editable.</p></div><div class="live-pill amber-pill"><span></span> Editable</div></div>
+              <div class="editor-shell">
+                <textarea id="voiceText" maxlength="12000" placeholder="Paste your notes, article, lesson, or any text you want to hear…"></textarea>
+                <div class="editor-bottom"><span id="voiceCharCount">0 / 12,000 characters</span><button id="voiceClearBtn" class="ghost-action" type="button">Clear text</button></div>
+              </div>
+              <div class="voice-settings-grid">
+                <label class="control-card"><span>Voice</span><select id="voiceSelect"><option value="nova">Nova · Warm</option><option value="alloy">Alloy · Balanced</option><option value="echo">Echo · Deep</option><option value="shimmer">Shimmer · Soft</option></select></label>
+                <label class="control-card"><span>Language</span><select id="voiceLanguage"><option value="en-IN">English · India</option><option value="en-US">English · US</option><option value="en-GB">English · UK</option><option value="hi-IN">Hindi · India</option></select></label>
+                <label class="control-card"><span>Style</span><select id="voiceStyle"><option value="natural">Natural</option><option value="clear">Clear</option><option value="expressive">Expressive</option></select></label>
+              </div>
+              <div class="panel-footer"><span class="editor-tip">⌘ Your text is sent only after Make audio.</span><button id="voiceMakeBtn" class="primary-action wide voice-primary" type="button" disabled><span>Make audio</span><span class="button-arrow">↗</span></button></div>
+            </section>
+
+            <section class="panel player-panel">
+              <div class="panel-top"><div><span class="panel-index">02</span><h2>Listen</h2><p>Start, pause, resume, seek, skip and tune playback speed.</p></div><div id="voiceState" class="state-pill idle">Waiting</div></div>
+              <div id="voiceGenerating" class="process-box audio-process hidden"><div class="process-orbit amber-orbit"><span></span><span></span><span></span></div><div><strong>Making your audio</strong><p id="voiceProgressText">Sending your text to the speech API…</p></div></div>
+              <div class="player-art voice-player-art"><div class="wave-ring"></div><div class="player-core voice-core">T</div><div class="wave wave-a"></div><div class="wave wave-b"></div><div class="wave wave-c"></div></div>
+              <div class="track-copy"><span class="track-kicker">LINGOLENS VOICE</span><h3 id="voiceTitle">Nothing loaded yet</h3><p id="voiceSubtitle">Make audio from your text to unlock playback.</p></div>
+              <audio id="voiceAudioElement" preload="metadata"></audio>
+              <div class="player-controls"><button id="voiceBack" class="round-control" type="button" title="Back 10 seconds">↶</button><button id="voiceMain" class="play-control" type="button" aria-label="Play audio" disabled>▶</button><button id="voiceForward" class="round-control" type="button" title="Forward 10 seconds">↷</button></div>
+              <div class="timeline"><span id="voiceCurrent">0:00</span><input id="voiceSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Audio progress"><span id="voiceDuration">0:00</span></div>
+              <div class="speed-row"><span>Playback speed</span><div id="voiceSpeedOptions" class="speed-options"><button type="button" data-speed="0.75">0.75×</button><button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1.25×</button><button type="button" data-speed="1.5">1.5×</button><button type="button" data-speed="2">2×</button></div></div>
+              <div class="result-foot"><span>⌘ Voice player</span><span id="voiceMeta">No request yet</span></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page" data-page="settings">
+          <div class="settings-shell">
+            <div class="settings-intro"><div class="section-label">PREFERENCES</div><h1>Settings.</h1><p>Shape your LingoLens workspace. These preferences are saved locally on this browser.</p></div>
+            <div class="settings-grid">
+              <section class="setting-card"><div class="setting-card-head"><div><span class="panel-index">01</span><h2>Interface</h2></div><span class="setting-pill" id="settingsThemePill">Night</span></div><div class="setting-row"><div><span class="setting-title">Theme</span><span class="setting-value">Use the top-right Day / Night switch</span></div><button id="settingsThemeBtn" class="ghost-action" type="button">Toggle</button></div><div class="setting-row"><div><span class="setting-title">Motion</span><span class="setting-value">Keep transitions smooth and lightweight</span></div><button id="motionToggle" class="switch-btn on" type="button" aria-pressed="true"><span></span>On</button></div></section>
+              <section class="setting-card"><div class="setting-card-head"><div><span class="panel-index">02</span><h2>Voice defaults</h2></div><span class="setting-pill">Saved</span></div><label class="setting-control"><span>Default voice</span><select id="settingsVoice"><option value="nova">Nova · Warm</option><option value="alloy">Alloy · Balanced</option><option value="echo">Echo · Deep</option><option value="shimmer">Shimmer · Soft</option></select></label><label class="setting-control"><span>Default language</span><select id="settingsLanguage"><option value="en-IN">English · India</option><option value="en-US">English · US</option><option value="en-GB">English · UK</option><option value="hi-IN">Hindi · India</option></select></label><button id="saveVoiceDefaults" class="primary-action wide" type="button">Save defaults</button></section>
+              <section class="setting-card"><div class="setting-card-head"><div><span class="panel-index">03</span><h2>Workspace</h2></div><span class="setting-pill">Local</span></div><div class="setting-row"><div><span class="setting-title">Saved preferences</span><span class="setting-value">Stored in this browser only</span></div><button id="resetPrefs" class="ghost-action" type="button">Reset</button></div><div class="setting-preview mini-preview"><div><span class="setting-title">Profile</span><span class="setting-value" id="settingsProfileSummary">Nitesh Kumar · LL-2048</span></div><span class="setting-pill">Active</span></div></section>
+            </div>
+          </div>
+        </section>
+
+        <div id="profilePanel" class="profile-panel" aria-hidden="true">
+          <div class="profile-panel-head"><div class="profile-avatar large">N</div><div><strong id="profileNamePreview">Nitesh Kumar</strong><span>Personal workspace</span></div><button id="profileClose" class="icon-btn" type="button">×</button></div>
+          <label class="profile-field"><span>Display name</span><input id="profileName" type="text" value="Nitesh Kumar" maxlength="40"></label>
+          <div class="profile-id-row"><span>Workspace ID</span><strong>LL-2048</strong></div>
+          <button id="saveProfile" class="primary-action wide" type="button">Save profile</button>
+          <button id="profileSettings" class="ghost-action wide" type="button" data-route="settings">Open settings</button>
+        </div>
+      </main>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <footer class="footer"><span>© 2026 LingoLens</span><span>V3.5 frontend · API-ready by design</span></footer>
+    </div>
+  </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
